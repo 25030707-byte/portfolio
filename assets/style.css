@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
 
 :root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--muted:#5d6779;--brand:#1f3a5f;--accent:#f28c28;--line:#e3e7ee}
 :root[data-theme=dark]{--bg:#0f1724;--card:#182335;--ink:#e8edf6;--muted:#a4b0c4;--brand:#9cc0ee;--line:#2a3851}
@@ -39,9 +40,54 @@ pre,code{background:var(--card);border:1px solid var(--line);border-radius:6px}p
 .bar{display:grid;grid-template-columns:70px 1fr 24px;gap:10px;align-items:center;max-width:460px}.bar i{height:12px;width:var(--w);background:var(--accent);border-radius:6px}
 .rules{padding-left:22px}.rules li{margin-bottom:8px}.rules b{display:block}
 .pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-weight:600}
+.quote{text-align:center;margin-top:28px;padding:36px 20px}.quote p{font:italic 700 clamp(1.3rem,3.5vw,2rem)/1.5 "Playfair Display",Georgia,serif;color:var(--brand);margin:0 0 12px}.quote small{color:var(--muted);letter-spacing:.08em}
 .todo{background:#ffe58a;color:#3b2f00;padding:0 4px;border-radius:4px}
 footer{text-align:center;color:var(--muted);font-size:.83rem;padding:24px;border-top:1px solid var(--line)}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog img{display:block;max-width:96vw;max-height:92vh;cursor:zoom-out}dialog::backdrop{background:rgba(0,0,0,.85)}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}.links{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Phong cách sân khấu đăng quang */
+:root{--bg:#12061f;--card:#1f0f33;--ink:#f8f1ff;--muted:#c9b8dc;--brand:#f6d47a;--accent:#ff4fa3;--line:#4a2d68;--gold:linear-gradient(100deg,#b8862b,#fbe7a1 30%,#d4a53c 50%,#fff3c4 70%,#b8862b)}
+:root[data-theme=light]{--bg:#fff8ec;--card:#ffffff;--ink:#2a1438;--muted:#6d5a7c;--brand:#7a4e0c;--accent:#c2186b;--line:#ecd9a8}
+body{background:radial-gradient(ellipse 50% 60% at 15% 0,rgba(255,215,120,.22),transparent 70%),radial-gradient(ellipse 50% 60% at 85% 0,rgba(255,79,163,.22),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3,.brand,.card b,.stats b{font-family:"Playfair Display",Georgia,serif}
+h1,h2,.brand,.card b{background:var(--gold);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+:root[data-theme=light] :is(h1,h2,.brand,.card b){background:none;color:var(--brand)}
+h1 em{font-style:italic;color:transparent}:root[data-theme=light] h1 em{color:var(--accent)}
+h2{border:0;padding:0;text-align:center;font-size:2rem}h2::after{content:"✦  ✦  ✦";display:block;font-size:.8rem;color:#d4a53c;letter-spacing:.4em}
+.title h1{margin-bottom:.2em}.brand span{color:inherit}
+header{background:rgba(18,6,31,.88);border-bottom:1px solid #d4a53c;backdrop-filter:blur(8px)}:root[data-theme=light] header{background:rgba(255,248,236,.92)}
+.kicker{color:var(--accent)}
+aside,.box,.card,figure{border:1px solid rgba(212,165,60,.55);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card{position:relative;overflow:hidden;animation:rise .7s ease both}.card:hover{border-color:#fbe7a1;box-shadow:0 0 28px rgba(246,212,122,.45);transform:translateY(-6px)}
+.card::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,190,.28),transparent);transform:skewX(-20deg);transition:left .7s}.card:hover::after{left:130%}
+.avatar{width:190px;height:190px;background:#2b1147;color:#fbe7a1;border:4px solid #d4a53c;box-shadow:0 0 0 5px rgba(212,165,60,.25),0 0 35px rgba(246,212,122,.55)}
+.btn,.sound{background:var(--gold);color:#2a1438;border:0;border-radius:30px;padding:10px 22px}
+.btn.ghost{background:none;border:2px solid #d4a53c;color:var(--brand)}
+.stats div{background:linear-gradient(160deg,#3a1760,#1f0f33);border:1px solid #d4a53c}.stats b{color:#fbe7a1}.stats div span{color:#f8f1ff}
+th{background:#3a1760;color:#fbe7a1}.lesson{border-left-color:#d4a53c}.bar i{background:var(--gold)}
+.sound{width:auto;height:34px;padding:0 14px;font-weight:700;border-radius:30px;font-size:.85rem}
+main,header,footer{position:relative}header{position:sticky}
+#sparkle{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.links a,.sound{white-space:nowrap}@media(max-width:520px){.links{flex-wrap:wrap;gap:10px}}
+@keyframes shine{to{background-position:200% 0}}@keyframes rise{from{opacity:0;translate:0 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#sparkle{display:none}}
+
+/* Hiệu ứng */
+#curtain{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;overflow:hidden}
+#curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#3a0624 0,#7d0f45 34px,#a3175a 46px,#5a0933 68px,#3a0624 90px);box-shadow:0 0 40px #000;transition:transform 1.5s cubic-bezier(.7,0,.25,1)}
+#curtain i:first-child{left:0;border-right:3px solid #d4a53c}#curtain i:nth-child(2){right:0;border-left:3px solid #d4a53c}
+#curtain div{position:relative;padding:20px;transition:opacity .4s}
+#curtain p{font:italic 700 clamp(2rem,7vw,4rem) "Playfair Display",Georgia,serif;color:#fbe7a1;text-shadow:0 0 25px rgba(246,212,122,.8);margin:0 0 6px}
+#curtain small{display:block;color:#f8f1ff;letter-spacing:.3em;text-transform:uppercase;margin-bottom:24px}
+#curtain button{width:auto;height:auto;border-radius:30px;font:700 1rem "Open Sans",sans-serif;cursor:pointer;margin:6px;padding:12px 26px}
+#curtain .open{background:var(--gold);color:#2a1438;border:0;animation:pulse 1.6s infinite}
+#curtain .mute{background:none;color:#f8f1ff;border:1px solid #d4a53c}
+#curtain.go i:first-child{transform:translateX(-102%)}#curtain.go i:nth-child(2){transform:translateX(102%)}#curtain.go div{opacity:0}
+#confetti,#spot{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#confetti{z-index:21}
+#spot{z-index:3;background:radial-gradient(circle 220px at var(--x,50%) var(--y,30%),rgba(255,230,160,.13),transparent 100%)}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+figure{transition:transform .25s,box-shadow .25s}figure:hover{transform:scale(1.03);box-shadow:0 0 26px rgba(246,212,122,.45)}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(246,212,122,0),0 0 30px rgba(246,212,122,.8)}0%{box-shadow:0 0 0 0 rgba(246,212,122,.7)}}
