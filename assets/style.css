@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap');
 
 :root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--muted:#5d6779;--brand:#1f3a5f;--accent:#f28c28;--line:#e3e7ee}
 :root[data-theme=dark]{--bg:#0f1724;--card:#182335;--ink:#e8edf6;--muted:#a4b0c4;--brand:#9cc0ee;--line:#2a3851}
@@ -49,7 +49,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* Phong cách sân khấu đăng quang */
-:root{--bg:#12061f;--card:#1f0f33;--ink:#f8f1ff;--muted:#c9b8dc;--brand:#f6d47a;--accent:#ff4fa3;--line:#4a2d68;--gold:linear-gradient(100deg,#b8862b,#fbe7a1 30%,#d4a53c 50%,#fff3c4 70%,#b8862b)}
+:root,:root[data-theme=dark]{--bg:#12061f;--card:#1f0f33;--ink:#f8f1ff;--muted:#c9b8dc;--brand:#f6d47a;--accent:#ff4fa3;--line:#4a2d68;--gold:linear-gradient(100deg,#b8862b,#fbe7a1 30%,#d4a53c 50%,#fff3c4 70%,#b8862b)}
 :root[data-theme=light]{--bg:#fff8ec;--card:#ffffff;--ink:#2a1438;--muted:#6d5a7c;--brand:#7a4e0c;--accent:#c2186b;--line:#ecd9a8}
 body{background:radial-gradient(ellipse 50% 60% at 15% 0,rgba(255,215,120,.22),transparent 70%),radial-gradient(ellipse 50% 60% at 85% 0,rgba(255,79,163,.22),transparent 70%),var(--bg);background-attachment:fixed}
 h1,h2,h3,.brand,.card b,.stats b{font-family:"Playfair Display",Georgia,serif}
@@ -91,3 +91,81 @@ main,header,footer{position:relative}header{position:sticky}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
 figure{transition:transform .25s,box-shadow .25s}figure:hover{transform:scale(1.03);box-shadow:0 0 26px rgba(246,212,122,.45)}
 @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(246,212,122,0),0 0 30px rgba(246,212,122,.8)}0%{box-shadow:0 0 0 0 rgba(246,212,122,.7)}}
+
+/* Chân dung, ảnh bìa, so sánh */
+.portrait{width:100%;max-width:300px;margin:0 auto 18px;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;padding:5px;background:var(--gold);background-size:200% 100%;animation:shine 6s linear infinite;box-shadow:0 0 50px rgba(246,212,122,.45)}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 14px 14px;display:block}
+@media(min-width:801px){.hero{grid-template-columns:1.4fr 1fr}}
+.cover{display:block;margin:-20px -20px 14px;height:180px;overflow:hidden;border-bottom:2px solid #d4a53c}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}.card:hover .cover img{transform:scale(1.12)}
+.cover.chart{display:flex;align-items:flex-end;justify-content:center;gap:18px;background:linear-gradient(160deg,#3a1760,#1f0f33)}
+.cover.chart i{width:34px;background:var(--gold);border-radius:6px 6px 0 0;position:relative}.cover.chart u{position:absolute;bottom:6px;width:100%;text-align:center;color:#2a1438;font-weight:700;text-decoration:none;font-style:normal}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tabs input{position:absolute;opacity:0}
+.tabs label{cursor:pointer;border:2px solid #d4a53c;border-radius:30px;padding:8px 22px;font-weight:700;color:var(--brand)}
+.tabs input:checked+label{background:var(--gold);color:#2a1438}.tabs input:focus-visible+label{outline:2px solid var(--accent)}
+.pane{display:none;width:100%;max-width:720px;margin:0 auto;text-align:center}.pane figure{margin:auto}
+.tabs input:nth-of-type(1):checked~.p0,.tabs input:nth-of-type(2):checked~.p1,.tabs input:nth-of-type(3):checked~.p2{display:block}
+.compare{position:relative;max-width:345px;margin:auto;border:3px solid #d4a53c;border-radius:12px;overflow:hidden;--pos:50%}
+.compare img{display:block;width:100%}.compare .top{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare i{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 12px #000}
+.compare i::after{content:"‹ ›";position:absolute;top:50%;left:50%;translate:-50% -50%;background:#fff;color:#2a1438;border-radius:30px;padding:2px 10px;font:700 18px sans-serif;white-space:nowrap}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* Nền sân khấu động */
+#stage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 50% 0,#4a1470 0,#220a3d 45%,#0b0314 100%)}
+#stage .rays{position:absolute;left:50%;top:-10vh;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(rgba(255,214,110,.17) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 55%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 55%);animation:spin 90s linear infinite}
+#stage .beam{position:absolute;top:-8vh;width:34vw;min-width:200px;height:125vh;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(10px);mix-blend-mode:screen;animation:swing 7s ease-in-out infinite alternate}
+#stage .b1{left:-12vw;background:linear-gradient(rgba(255,225,140,.55),transparent 85%)}
+#stage .b2{right:-12vw;background:linear-gradient(rgba(255,79,163,.55),transparent 85%);animation-delay:-3.5s;animation-direction:alternate-reverse}
+#stage .b3{left:18vw;background:linear-gradient(rgba(150,110,255,.38),transparent 80%);animation-duration:9s;animation-delay:-2s}
+#stage .b4{right:18vw;background:linear-gradient(rgba(90,200,255,.3),transparent 80%);animation-duration:11s;animation-delay:-6s;animation-direction:alternate-reverse}
+#stage .orb{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,170,.6),rgba(255,190,80,.15) 55%,transparent 70%);animation:float linear infinite}
+#stage .floor{position:absolute;left:-50%;right:-50%;bottom:0;height:34vh;background:repeating-linear-gradient(90deg,rgba(246,212,122,.35) 0 2px,transparent 2px 80px),repeating-linear-gradient(rgba(246,212,122,.3) 0 2px,transparent 2px 40px);transform:perspective(320px) rotateX(58deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+#stage .glow{position:absolute;left:10%;right:10%;bottom:-18vh;height:36vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,120,190,.45),transparent 70%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+:root[data-theme=light] #stage{opacity:.14}
+body{background:#0b0314}:root[data-theme=light] body{background:var(--bg)}
+.hero>div:first-child{text-shadow:0 2px 12px rgba(0,0,0,.8)}.hero h1{text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.9))}.hero .btn{text-shadow:none}:root[data-theme=light] .hero>div:first-child{text-shadow:none}
+aside,.box,.card{background:rgba(31,15,51,.88)}:root[data-theme=light] :is(aside,.box,.card){background:rgba(255,255,255,.93)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes float{to{transform:translate(40px,-115vh)}}
+
+/* Vườn hoa ban ngày */
+:root[data-theme=light]{--bg:#fdeef4;--card:#fff;--ink:#3b2140;--muted:#72546b;--brand:#a81f58;--accent:#d63a70;--line:#f6c3d6;--gold:linear-gradient(100deg,#d63a70,#f4765f 50%,#d63a70)}
+:root[data-theme=light] body{font-family:"Quicksand","Open Sans",system-ui,sans-serif;font-weight:500}
+:root[data-theme=light] :is(h1,h2,.brand,.quote p){font-family:"Dancing Script","Playfair Display",cursive;text-shadow:0 0 12px #fff,0 2px 0 #fff}
+:root[data-theme=light] h1{font-size:clamp(2.4rem,6.5vw,4rem)}:root[data-theme=light] h2{font-size:2.5rem}:root[data-theme=light] h1 em{font-style:normal}
+:root[data-theme=light] h2::after{content:"\2740  \2740  \2740";color:#e0457b;font-size:1.1rem}
+:root[data-theme=light] .hero h1{filter:none}
+:root[data-theme=light] header{background:rgba(255,255,255,.72);border:1px solid #f6c3d6;border-radius:40px;margin:8px 10px 0;top:8px;box-shadow:0 8px 24px rgba(214,58,112,.18)}
+:root[data-theme=light] :is(aside,.box,.card){background:rgba(255,255,255,.76);backdrop-filter:blur(10px);border:2px solid #fff;border-radius:34px;box-shadow:0 12px 32px rgba(190,60,120,.2)}
+:root[data-theme=light] .card:hover{border-color:#f48fb1;box-shadow:0 16px 38px rgba(214,58,112,.35)}
+:root[data-theme=light] .card::after{background:linear-gradient(100deg,transparent,rgba(255,190,215,.4),transparent)}
+:root[data-theme=light] figure{background:#fff;border:0;border-radius:6px;padding:10px 10px 14px;box-shadow:0 10px 26px rgba(120,40,90,.22);rotate:-1deg}
+:root[data-theme=light] figure:nth-of-type(even){rotate:1.2deg}:root[data-theme=light] figure:hover{rotate:0deg;box-shadow:0 16px 36px rgba(214,58,112,.35)}
+:root[data-theme=light] .compare{border-color:#fff}:root[data-theme=light] .cover{border-bottom:4px solid #fff}
+:root[data-theme=light] .cover.chart{background:linear-gradient(160deg,#ffe0ec,#e4f2ff)}
+:root[data-theme=light] .portrait{aspect-ratio:1;border-radius:50%;box-shadow:0 14px 40px rgba(214,58,112,.35);outline:3px dashed #e0457b;outline-offset:10px;margin-bottom:28px}
+:root[data-theme=light] .portrait img{border-radius:50%;object-position:50% 15%}
+:root[data-theme=light] :is(.btn,.sound){color:#fff}:root[data-theme=light] .tabs input:checked+label{color:#fff}:root[data-theme=light] #curtain .open{color:#fff}
+:root[data-theme=light] .btn.ghost{background:#fff;color:#a81f58;border-color:#e0457b}
+:root[data-theme=light] .tabs label{border-color:#e0457b}:root[data-theme=light] .cover.chart u{color:#fff}
+:root[data-theme=light] .stats{justify-items:center}
+:root[data-theme=light] .stats div{width:100%;max-width:170px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0,#ffe3ee 55%,#ffc4da 100%);border:3px solid #fff;box-shadow:0 10px 26px rgba(214,58,112,.3)}
+:root[data-theme=light] .stats b{color:#a81f58;font-size:2.3rem}:root[data-theme=light] .stats div span{color:#3b2140}
+:root[data-theme=light] th{background:#c9366b;color:#fff}:root[data-theme=light] .lesson{border-left-color:#e0457b}
+:root[data-theme=light] #stage{opacity:1;background:linear-gradient(#bfe3ff 0,#e9e4ff 30%,#ffe1ec 60%,#fff0dd 100%)}
+:root[data-theme=light] #stage>:not(.day){display:none}
+#stage .day{display:none}:root[data-theme=light] #stage .day{display:block;position:absolute;inset:0}
+.sun{position:absolute;right:8vw;top:12vh;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0,#ffd66b 60%,#ffc04d);box-shadow:0 0 60px 30px rgba(255,214,107,.55);animation:breathe 5s ease-in-out infinite alternate}
+.cloud{position:absolute;left:-260px;width:200px;height:56px;border-radius:60px;background:#fff;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:#fff}.cloud::before{width:92px;height:92px;left:34px;top:-44px}.cloud::after{width:64px;height:64px;right:30px;top:-28px}
+.day .hill{position:absolute;left:0;bottom:0;width:100%;height:120px}.day .bloom{position:absolute}
+:root[data-theme=light] main>section:not(.hero){background:rgba(255,255,255,.66);border-radius:34px;padding:18px 22px;box-shadow:0 8px 28px rgba(190,60,120,.1)}
+:root[data-theme=light] .title{border-bottom:0}:root[data-theme=light] .pager{background:rgba(255,255,255,.8);border:0;border-radius:30px;padding:12px 22px}
+:root[data-theme=light] #sparkle{display:none}
+:root[data-theme=light] #spot{background:radial-gradient(circle 200px at var(--x,50%) var(--y,30%),rgba(255,120,170,.14),transparent 100%)}
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none}:root[data-theme=light] #petals{display:block}
+:root[data-theme=light] #curtain i{background:repeating-linear-gradient(90deg,#f7a8c4 0,#ffd3e2 34px,#ffe6ee 46px,#fbbdd2 68px,#f7a8c4 90px);box-shadow:0 0 30px rgba(120,40,90,.35)}
+:root[data-theme=light] #curtain p{color:#a81f58;text-shadow:0 0 20px #fff}:root[data-theme=light] #curtain small{color:#3b2140}:root[data-theme=light] #curtain .mute{color:#a81f58;background:#fff}
+#theme{width:auto;border-radius:30px;padding:0 12px;white-space:nowrap;font-weight:700;font-size:.85rem}
+@keyframes drift{to{transform:translateX(calc(100vw + 520px))}}@keyframes breathe{to{transform:scale(1.12)}}
