@@ -186,3 +186,5 @@ h3.group{text-align:center;font-size:1.3rem;margin:28px 0 14px;color:var(--brand
 .badge{display:inline-block;border-radius:20px;padding:0 10px;font-weight:700;font-size:.8rem;white-space:nowrap;color:#2a1438}
 .bA{background:#8fe3a8}.bB{background:#9fd4ff}.bC{background:#ffe08a}.bD{background:#ffb3b3}
 .bar{margin-left:auto;margin-right:auto}
+
+.gallery:not(.poster):not(.wide) figure img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:8px}
