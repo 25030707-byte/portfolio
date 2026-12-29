@@ -169,3 +169,20 @@ aside,.box,.card{background:rgba(31,15,51,.88)}:root[data-theme=light] :is(aside
 :root[data-theme=light] #curtain p{color:#a81f58;text-shadow:0 0 20px #fff}:root[data-theme=light] #curtain small{color:#3b2140}:root[data-theme=light] #curtain .mute{color:#a81f58;background:#fff}
 #theme{width:auto;border-radius:30px;padding:0 12px;white-space:nowrap;font-weight:700;font-size:.85rem}
 @keyframes drift{to{transform:translateX(calc(100vw + 520px))}}@keyframes breathe{to{transform:scale(1.12)}}
+/* Căn chỉnh */
+.title{text-align:center}.title p{max-width:760px;margin-left:auto;margin-right:auto}
+main section:not(.hero)>p:not(.lesson){text-align:center;max-width:780px;margin-left:auto;margin-right:auto}
+.lesson{max-width:780px;margin:0 auto}
+.gallery,.gallery.poster,.gallery.wide{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:18px}
+.gallery figure{flex:0 1 max(260px,calc((100% - 36px)/3));display:flex;flex-direction:column}
+.gallery figure img{margin:0 auto}.gallery figcaption{margin-top:auto}.gallery.poster figure{flex-basis:420px}.gallery.wide figure{flex-basis:min(800px,100%)}
+@media(max-width:600px){.gallery figure,.gallery.poster figure{flex-basis:100%}}
+:root[data-theme=light] figure,:root[data-theme=light] figure:nth-of-type(even){rotate:none}
+h3.group{text-align:center;font-size:1.3rem;margin:28px 0 14px;color:var(--brand)}
+.docs{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.docs>.box{flex:0 1 calc((100% - 16px)/2)}.docs.three>.box{flex-basis:calc((100% - 32px)/3)}
+.doc h3{margin:4px 0 8px}.doc p{margin:6px 0}.score{font-size:.85rem;color:var(--muted)}.warn{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+@media(max-width:800px){.docs>.box,.docs.three>.box{flex-basis:100%}}
+.badge{display:inline-block;border-radius:20px;padding:0 10px;font-weight:700;font-size:.8rem;white-space:nowrap;color:#2a1438}
+.bA{background:#8fe3a8}.bB{background:#9fd4ff}.bC{background:#ffe08a}.bD{background:#ffb3b3}
+.bar{margin-left:auto;margin-right:auto}
+.gallery:not(.poster):not(.wide) figure img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:8px}
